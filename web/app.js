@@ -173,7 +173,7 @@
   const PASSI = [
     { titolo: "ASIN", sotto: "Incolla o carica la lista" },
     { titolo: "Retailer", sotto: "Dove cercare" },
-    { titolo: "Tipo di ricerca", sotto: "Scegli se cercare il modello identico o uno simile" },
+    { titolo: "Tipo di ricerca", sotto: "Scegli se cercare il modello identico, uno simile o entrambi" },
     { titolo: "Avvio", sotto: "Riepilogo e run" },
   ];
 
@@ -557,6 +557,7 @@
   function frase(P) {
     if (window.I18N && I18N.lingua === "en") return fraseEn(P);
     if (P.ricerca === "identico") return "Cerca <strong>lo stesso modello</strong> della TV Amazon: codice <strong>identico</strong>, lettera per lettera (es. QE55Q7FAAUXZT trova solo QE55Q7FAAUXZT, non QE55Q7FAATXZT), stessa diagonale. Se il negozio indica un anno diverso da Amazon, il risultato lo segnala.";
+    if (P.ricerca === "entrambi") return "Per ogni negozio cerca <strong>sempre entrambi</strong>: lo <strong>stesso modello</strong> (codice identico) e un <strong>modello simile</strong> della stessa marca. " + frase({ ...P, ricerca: "simile" });
     const conc = P.modalita === "concorrente";
     const parti = [conc ? "TV di <strong>altre marche</strong>" : "TV della <strong>stessa marca</strong> con codice diverso"];
     if (P.pollici.attivo) parti.push(P.pollici.tolleranza ? `diagonale entro <strong>±${P.pollici.tolleranza}"</strong>` : "<strong>stessa diagonale</strong>");
@@ -570,6 +571,7 @@
   }
   function fraseEn(P) {
     if (P.ricerca === "identico") return "Searches for <strong>the same model</strong> as the Amazon TV: <strong>identical</strong> code, letter by letter (e.g. QE55Q7FAAUXZT only finds QE55Q7FAAUXZT, not QE55Q7FAATXZT), same size. If the store states a different year from Amazon, the result flags it.";
+    if (P.ricerca === "entrambi") return "For each store it <strong>always searches both</strong>: the <strong>same model</strong> (identical code) and a <strong>similar model</strong> of the same brand. " + fraseEn({ ...P, ricerca: "simile" });
     const conc = P.modalita === "concorrente";
     const parti = [conc ? "TVs from <strong>other brands</strong>" : "TVs from the <strong>same brand</strong> with a different code"];
     if (P.pollici.attivo) parti.push(P.pollici.tolleranza ? `size within <strong>±${P.pollici.tolleranza}"</strong>` : "<strong>same size</strong>");
@@ -603,7 +605,7 @@
       <section class="scheda">
         <h2>Tipo di ricerca</h2>
         <div class="modalita" role="radiogroup" aria-label="Tipo di ricerca">
-          ${[["identico", "=", "Stesso modello", "Cerca nei negozi il modello Amazon con il codice identico"], ["simile", "≈", "Modello simile", "Cerca un modello simile per caratteristiche, con le regole qui sotto"]].map(([v, ic, t, d]) => `
+          ${[["identico", "=", "Stesso modello", "Cerca nei negozi il modello Amazon con il codice identico"], ["simile", "≈", "Modello simile", "Cerca un modello simile per caratteristiche, con le regole qui sotto"], ["entrambi", "=≈", "Stesso modello e simile", "Cerca sempre entrambi: il modello identico e un modello simile"]].map(([v, ic, t, d]) => `
             <label class="modalita-opz ${(P.ricerca || "simile") === v ? "scelta" : ""}">
               <input type="radio" name="ricerca" value="${v}" ${(P.ricerca || "simile") === v ? "checked" : ""}>
               <span class="modalita-icona" aria-hidden="true">${ic}</span>
@@ -848,6 +850,7 @@
     const s = dati.stato || {}, gh = dati.github || {};
     S.statoRun = s; // i pulsanti leggono sempre l'ultimo stato ricevuto
     S.ricercaIdentica = (s.config?.parametri?.ricerca === "identico");
+    S.ricercaDoppia = (s.config?.parametri?.ricerca === "entrambi");
     const av = s.avanzamento || { fatti: 0, totale: 1, corrente: st.testo };
     const perc = st.cod === "completato" ? 100 : Math.min(99, Math.round((av.fatti / Math.max(1, av.totale)) * 100));
     const inCorso = st.cod === "corso" || st.cod === "coda";
@@ -1077,7 +1080,7 @@
               if (c.paese !== r.paese) return '<td class="tenue">·</td>';
               const m = (r.match || {})[c.nome] || [];
               const e = (r.esito || {})[c.nome];
-              return `<td>${m.length ? m.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.modello)}</a>${x.nota ? ` <span class="chip attenzione">${esc(x.nota)}</span>` : ""}`).join("<br>") : `<span class="${e === "errore" ? "chip errore" : "tenue"}">${e ? testoEsito(e) : "—"}</span>`}</td>`;
+              return `<td>${m.length ? m.map((x) => `${S.ricercaDoppia ? `<span class="chip ${x.tipo === "identico" ? "ok" : ""}" title="${x.tipo === "identico" ? "stesso modello" : "simile"}">${x.tipo === "identico" ? "=" : "≈"}</span> ` : ""}<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.modello)}</a>${x.nota ? ` <span class="chip attenzione">${esc(x.nota)}</span>` : ""}`).join("<br>") : `<span class="${e === "errore" ? "chip errore" : "tenue"}">${e ? testoEsito(e) : "—"}</span>`}</td>`;
             }).join("")}
           </tr>`).join("")}</tbody>
         </table></div>`;
@@ -1099,20 +1102,20 @@
             ${!r.errore && a.fonte && !/^Amazon( \(letto[^)]*\))?$/.test(a.fonte) ? `<span class="chip ${a.fonte === "ricerca web" ? "attenzione" : "info"}" style="white-space:normal">${a.fonte === "ricerca web" ? "Modello ricavato dal web: verificalo" : a.fonte.includes("modello inserito") ? "Codice non scritto su Amazon: usato il modello a mano" : a.fonte === "inserito a mano" ? "Amazon non leggibile: usato il modello a mano" : esc(a.fonte)}</span>` : ""}
           </div>
           <div class="match-griglia">
-            ${retDi(r).map((ret) => {
-              const m = (r.match || {})[ret.nome];
-              const es = (r.esito || {})[ret.nome];
-              if (es === "coperto") return `<div class="match-tile nessuno coperto"><div class="retailer">${esc(ret.nome)}<span class="chip">Già mappato</span></div><span class="piccolo">Copertura già presente: non cercato.</span></div>`;
-              if (es === "saltato" || (m === undefined && r.errore)) return `<div class="match-tile nessuno"><div class="retailer">${esc(ret.nome)}</div><span class="piccolo">Saltato: serve il modello Amazon</span></div>`;
-              if (m === undefined) return `<div class="match-tile nessuno"><div class="retailer">${esc(ret.nome)}</div><span>In attesa</span></div>`;
+            ${(() => { const tile = (ret, m, es, tipo) => {
+              const nomeT = esc(ret.nome) + (tipo ? ` <span class="tenue piccolo">· ${tipo === "identico" ? "stesso modello" : "simile"}</span>` : "");
+              const testoT = (e) => (tipo === "identico" && (e === "nessun_simile" || e === "non_presente") ? "Stesso modello non presente" : tipo === "identico" && e === "saltato" ? "Codice Amazon mancante" : testoEsito(e));
+              if (es === "coperto") return `<div class="match-tile nessuno coperto"><div class="retailer">${nomeT}<span class="chip">Già mappato</span></div><span class="piccolo">Copertura già presente: non cercato.</span></div>`;
+              if (es === "saltato" || (m === undefined && r.errore)) return `<div class="match-tile nessuno"><div class="retailer">${nomeT}</div><span class="piccolo">Saltato: serve il modello Amazon</span></div>`;
+              if (m === undefined) return `<div class="match-tile nessuno"><div class="retailer">${nomeT}</div><span>In attesa</span></div>`;
               if (!m.length) {
-                const e = (r.esito || {})[ret.nome] || "nessun_simile";
-                return `<div class="match-tile nessuno ${e}"><div class="retailer">${esc(ret.nome)}<span class="chip ${e === "errore" || e === "illeggibile" ? "errore" : ""}">${testoEsito(e)}</span></div><span class="piccolo">${ESITI_NOTA[e] || ""}${(r.ponte || {})[ret.nome] ? ` Cercato anche su ${esc(r.ponte[ret.nome])}: nessuna offerta di ${esc(ret.nome)} per un modello simile.` : ""}</span></div>`;
+                const e = es || "nessun_simile";
+                return `<div class="match-tile nessuno ${e}"><div class="retailer">${nomeT}<span class="chip ${e === "errore" || e === "illeggibile" ? "errore" : ""}">${testoT(e)}</span></div><span class="piccolo">${ESITI_NOTA[e] || ""}${(r.ponte || {})[ret.nome] && tipo !== "identico" ? ` Cercato anche su ${esc(r.ponte[ret.nome])}: nessuna offerta di ${esc(ret.nome)} per un modello simile.` : ""}</span></div>`;
               }
               const [x, ...altri] = m;
               return `
                 <div class="match-tile trovato">
-                  <div class="retailer"><span>${esc(ret.nome)}</span>${x.via ? `<span class="chip attenzione">via ${esc(x.via)}</span>` : x.nota ? `<span class="chip attenzione">${esc(x.nota)}</span>` : '<span class="chip ok">simile</span>'}</div>
+                  <div class="retailer"><span>${nomeT}</span>${x.via ? `<span class="chip attenzione">via ${esc(x.via)}</span>` : x.nota ? `<span class="chip attenzione">${esc(x.nota)}</span>` : `<span class="chip ok">${x.tipo === "identico" ? "stesso modello" : "simile"}</span>`}</div>
                   ${x.via ? `<p class="piccolo tenue">Il sito di ${esc(ret.nome)} non era leggibile: offerta trovata sul comparatore ${esc(x.via)}${x.prezzo ? ` (${esc(x.prezzo)})` : ""}. Il link passa da ${esc(x.via)}.${x.pagina_comparatore ? ` <a href="${esc(x.pagina_comparatore)}" target="_blank" rel="noopener">Scheda sul comparatore</a>` : ""}</p>` : ""}
                   ${foto(x.img, x.modello)}
                   <div class="modello">${esc(x.modello)}</div>
@@ -1122,7 +1125,14 @@
                   <button type="button" class="segnala" data-segnala="${esc(JSON.stringify({ asin: r.asin, paese: r.paese, negozio: ret.nome, modello: x.modello, link: x.url, amazon: a.modello || "" }))}">Segnala questo abbinamento</button>
                   ${altri.length ? `<div class="altri">Anche: ${altri.map((y) => `<a href="${esc(y.url)}" target="_blank" rel="noopener">${esc(y.modello)}</a>`).join(", ")}</div>` : ""}
                 </div>`;
-            }).join("") || '<p class="tenue">Nessun retailer per questo paese.</p>'}
+            };
+              return retDi(r).flatMap((ret) => {
+                const m0 = (r.match || {})[ret.nome], es0 = (r.esito || {})[ret.nome];
+                if (!S.ricercaDoppia || es0 === "coperto" || es0 === "saltato" || m0 === undefined) return [tile(ret, m0, es0, "")];
+                const et = (r.esito_tipo || {})[ret.nome] || {};
+                return [tile(ret, m0.filter((x) => x.tipo === "identico"), et.identico || "non_presente", "identico"),
+                        tile(ret, m0.filter((x) => x.tipo !== "identico"), et.simile || "nessun_simile", "simile")];
+              }).join(""); })() || '<p class="tenue">Nessun retailer per questo paese.</p>'}
           </div>
         </article>`;
     }).join("");
@@ -1140,20 +1150,25 @@
     if (!window.XLSX) return toast("Generatore Excel non ancora caricato, riprova", "errore");
     const ris = s.risultati || [], retTutti = s.config?.retailer || [];
     const wb = XLSX.utils.book_new();
+    const doppia = s.config?.parametri?.ricerca === "entrambi", k = doppia ? 4 : 2;  // "entrambi": stesso modello + simile
     [...new Set(ris.map((r) => r.paese))].forEach((c) => {
       const ret = retTutti.filter((r) => r.paese === c);
       const righe = [
-        ["ASIN", "Amazon product name", "Amazon Model", ...ret.flatMap((r) => [r.nome, ""])],
-        ["", "", "", ...ret.flatMap(() => ["Model Name", "Product URL"])],
+        ["ASIN", "Amazon product name", "Amazon Model", ...ret.flatMap((r) => [r.nome, ...Array(k - 1).fill("")])],
+        ["", "", "", ...ret.flatMap(() => (doppia ? ["Same Model Name", "Same Model URL", "Similar Model Name", "Similar Model URL"] : ["Model Name", "Product URL"]))],
       ];
       const grigie = [];  // competitor già mappati (file con "Unmapped Competitors"): celle grigie
+      const celle = (m, e) => (m.length ? [m.map((y) => y.modello).join(" / "), m.map((y) => y.url).join(" ")] : [e && e !== "trovato" ? testoEsito(e) : "", ""]);
       ris.filter((r) => r.paese === c).forEach((r) => {
         righe.push([r.asin, r.amazon?.titolo || "", r.amazon?.modello || "", ...ret.flatMap((x, i) => {
           const m = (r.match || {})[x.nome] || [];
           const e = (r.esito || {})[x.nome];
-          if (e === "coperto") { grigie.push([righe.length, 3 + i * 2], [righe.length, 4 + i * 2]); return [testoEsito(e), ""]; }
-          if (m.length) return [m.map((y) => y.modello).join(" / "), m.map((y) => y.url).join(" ")];
-          return [e && e !== "trovato" ? testoEsito(e) : "", ""];
+          if (e === "coperto") { for (let j = 0; j < k; j++) grigie.push([righe.length, 3 + i * k + j]); return [testoEsito(e), ...Array(k - 1).fill("")]; }
+          if (!doppia) return celle(m, e);
+          const et = (r.esito_tipo || {})[x.nome] || {};
+          const eId = et.identico === "saltato" ? "Codice Amazon mancante" : et.identico && et.identico !== "trovato" && et.identico !== "illeggibile" && et.identico !== "errore" ? "Stesso modello non presente" : et.identico ? testoEsito(et.identico) : e === "saltato" ? testoEsito(e) : "";
+          const mId = m.filter((y) => y.tipo === "identico"), mSim = m.filter((y) => y.tipo !== "identico");
+          return [...(mId.length ? celle(mId) : [eId, ""]), ...celle(mSim, et.simile || (e === "saltato" ? e : ""))];
         })]);
       });
       const ws = XLSX.utils.aoa_to_sheet(traduciRighe(righe));
@@ -1162,8 +1177,8 @@
         ws[a] = ws[a] || { t: "s", v: "" };
         ws[a].s = { fill: { patternType: "solid", fgColor: { rgb: "D9D9D9" } }, font: { color: { rgb: "595959" } } };
       });
-      ws["!merges"] = [0, 1, 2].map((k) => ({ s: { r: 0, c: k }, e: { r: 1, c: k } })).concat(ret.map((_, i) => ({ s: { r: 0, c: 3 + i * 2 }, e: { r: 0, c: 4 + i * 2 } })));
-      ws["!cols"] = [{ wch: 13 }, { wch: 55 }, { wch: 18 }, ...ret.flatMap(() => [{ wch: 18 }, { wch: 50 }])];
+      ws["!merges"] = [0, 1, 2].map((q) => ({ s: { r: 0, c: q }, e: { r: 1, c: q } })).concat(ret.map((_, i) => ({ s: { r: 0, c: 3 + i * k }, e: { r: 0, c: 2 + (i + 1) * k } })));
+      ws["!cols"] = [{ wch: 13 }, { wch: 55 }, { wch: 18 }, ...ret.flatMap(() => (doppia ? [{ wch: 18 }, { wch: 45 }, { wch: 18 }, { wch: 45 }] : [{ wch: 18 }, { wch: 50 }]))];
       XLSX.utils.book_append_sheet(wb, ws, `Matching ${c}`.slice(0, 31));
     });
     const det = [["ASIN", "Paese", "Fonte", "Modello trovato", "Famiglia", "Pollici", "Anno", "URL", "Esito", "Ricerca"]];

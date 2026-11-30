@@ -333,6 +333,34 @@ MARCHE_NEGOZIO = {"SAMSUNG", "LG", "HISENSE", "XIAOMI", "SONY", "PHILIPS", "PANA
 
 
 def confronta_retailer(br, info, r, P, paese, log=print, stop=lambda: False):
+    """Fase 2 (un negozio). Ricerca "entrambi": cerca SEMPRE sia lo stesso modello sia un modello simile
+    e tiene i due risultati, ognuno marcato con "tipo" (identico / simile)."""
+    if P.get("ricerca") != "entrambi":
+        return _confronta_retailer(br, info, r, P, paese, log, stop)
+    nome = r["nome"]
+    out = {"match": {nome: []}, "esito": {}, "dettaglio": [], "ponte": {}, "esito_tipo": {nome: {}}}
+    for tipo in ("identico", "simile"):
+        if stop():
+            break
+        if tipo == "identico" and (not info.codice or "caratteristiche" in info.note):
+            out["esito_tipo"][nome]["identico"] = "saltato"  # codice Amazon mancante: solo il simile
+            continue
+        log(f"   {nome}: ricerca {'stesso modello' if tipo == 'identico' else 'modello simile'}")
+        p = _confronta_retailer(br, info, r, {**P, "ricerca": tipo}, paese, log, stop)
+        e = p["esito"].get(nome, "")
+        out["esito_tipo"][nome][tipo] = e
+        out["match"][nome] += [{**m, "tipo": tipo} for m in p["match"].get(nome, [])]
+        out["dettaglio"] += [{**d, "ricerca": f"[{'stesso modello' if tipo == 'identico' else 'simile'}] {d.get('ricerca', '')}".strip()} for d in p["dettaglio"]]
+        out["ponte"].update(p["ponte"])
+        if e in ("illeggibile", "errore") and not p["match"].get(nome):
+            out["esito_tipo"][nome]["simile" if tipo == "identico" else tipo] = e  # sito non leggibile: inutile riprovare
+            break
+    et = out["esito_tipo"][nome]
+    out["esito"][nome] = "trovato" if out["match"][nome] else (et.get("simile") or et.get("identico") or "nessun_simile")
+    return out
+
+
+def _confronta_retailer(br, info, r, P, paese, log=print, stop=lambda: False):
     """Fase 2 (un negozio): cerca i modelli simili all'ASIN su un retailer.
     Ritorna {match, esito, dettaglio, ponte} per quel retailer (indipendente dagli altri: si può parallelizzare)."""
     identico = P.get("ricerca") == "identico"
@@ -623,6 +651,8 @@ def unisci_retailer(out, parte):
     out["esito"].update(parte["esito"])
     out["dettaglio"].extend(parte["dettaglio"])
     out.setdefault("ponte", {}).update(parte["ponte"])
+    if parte.get("esito_tipo"):
+        out.setdefault("esito_tipo", {}).update(parte["esito_tipo"])
     return out
 
 

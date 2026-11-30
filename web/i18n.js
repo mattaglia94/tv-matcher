@@ -68,6 +68,9 @@
     "Nessun retailer per questo paese.": "No retailer for this country.",
 
     "Tipo di ricerca": "Search type", "Scegli se cercare il modello identico o uno simile": "Choose whether to look for the exact or a similar model", "Stesso modello": "Same model", "Modello simile": "Similar model",
+    "Stesso modello e simile": "Same and similar model", "Cerca sempre entrambi: il modello identico e un modello simile": "Always searches both: the identical model and a similar model",
+    "Scegli se cercare il modello identico, uno simile o entrambi": "Choose whether to look for the exact model, a similar one or both",
+    "stesso modello": "same model", "Codice Amazon mancante": "Amazon code missing", "· stesso modello": "· same model", "· simile": "· similar",
     "Cerca nei negozi il modello Amazon con il codice identico": "Searches the stores for the Amazon model with the identical code",
     "Cerca un modello simile per caratteristiche, con le regole qui sotto": "Searches for a model with similar features, using the rules below",
     "Cosa cerchi?": "What are you looking for?", "Modalità di ricerca": "Search mode",
