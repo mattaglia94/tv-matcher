@@ -280,7 +280,7 @@
    "paese": "UK",
    "nome": "Sony-UK",
    "url": "https://www.sony.co.uk/search?query={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "UK",
@@ -298,7 +298,7 @@
    "paese": "DE",
    "nome": "Sony-DE",
    "url": "https://www.sony.de/search?query={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "DE",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-01T09:54:57.044Z"
+ "aggiornato": "2026-12-01T09:55:31.182Z"
 }
