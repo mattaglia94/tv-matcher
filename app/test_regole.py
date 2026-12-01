@@ -309,6 +309,7 @@ IDENTICO = [  # modalità "Stesso modello": (titolo Amazon, risultati del negozi
     ("Sony BRAVIA 8 OLED 65 Pollici 4K HDR Google Smart TV (2024)", [("Sony BRAVIA 8 | OLED", "https://n.it/b8?sku=k65xr80paep")], "Sony K-65XR80PAEP", False),
     ("Sony K-55XR32M2 BRAVIA 2 II 55 pollici", [("Sony K-55XR32M2 BRAVIA", "https://n.it/s9")], "Sony K-55XR32M2", True),
     ("Sony K-65XR52 BRAVIA 5 65 pollici", [("Sony K-65XR52BP BRAVIA 5", "https://n.uk/s8")], "Sony K-65XR52BP", False),
+    ("Sony K55S35BP BRAVIA 3 55 LED 2025", [("Sony BRAVIA 3 | LED", "https://n.uk/b3?sku=k55s35bp.ceh")], "Sony K-55S35BP", True),
     ("Sony BRAVIA 8 OLED 65 Pollici 4K HDR Google Smart TV (2024)", [("Sony BRAVIA 8 II | OLED", "https://n.it/b8ii?sku=k65xr8m25bp.cei")], "Sony K-65XR8M25BP", False),
 ]
 

@@ -1016,6 +1016,8 @@ def stesso_modello_esatto(a: InfoTV, b: InfoTV) -> bool:
     if a.marca == "XIAOMI" and a.core and b.core:
         return a.core == b.core
     ca, cb = _cod_norm(a.codice), _cod_norm(b.codice)
+    if a.marca == "SONY":  # "K-55S35BP" e "55S35BP" sono lo stesso codice: la K- iniziale a volte non è scritta
+        ca, cb = re.sub(r"^K(?=\d)", "", ca), re.sub(r"^K(?=\d)", "", cb)
     if ca == cb:
         return True
     # un codice è lo stesso con in più solo il suffisso di paese finale (Amazon UK "UE65U8020FK" = "UE65U8020FKXXU"):

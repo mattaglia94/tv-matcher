@@ -547,7 +547,9 @@ def _confronta_retailer(br, info, r, P, paese, log=print, stop=lambda: False):
                     out["dettaglio"].append({"retailer": r["nome"], "modello": c.codice, "url": url,
                                              "esito": f"scartato: anno {anno_pag} (da pagina)"})
                     continue
-                if not anno_pag and P["anno"]["attivo"] and not P["anno"].get("accetta_ignoto", True):
+                # variante di codice dello stesso modello Amazon (65XR52 / 65XR52BP): l'anno è quello dell'ASIN
+                variante = P.get("escludi_solo_identico") and stesso_modello(info, c)
+                if not anno_pag and P["anno"]["attivo"] and not P["anno"].get("accetta_ignoto", True) and not variante:
                     out["dettaglio"].append({"retailer": r["nome"], "modello": c.codice, "url": url,
                                              "esito": "scartato: anno non indicato nemmeno nella scheda tecnica"})
                     continue
