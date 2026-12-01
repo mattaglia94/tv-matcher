@@ -238,7 +238,7 @@
    "paese": "FR",
    "nome": "Xiaomi-FR",
    "url": "https://www.mi.com/fr/search/{q20}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "IT",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-01T10:43:39.606Z"
+ "aggiornato": "2026-12-01T10:52:03.602Z"
 }
