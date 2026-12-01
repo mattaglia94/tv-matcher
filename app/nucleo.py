@@ -61,6 +61,13 @@ def query_ricerca(info, P):
         q += [f"{x} {p} {tec}".strip() for x in MARCHE_PRINCIPALI if x.upper() != info.marca][:3]
         return q
     q = []
+    if P.get("escludi_solo_identico") and info.codice and "caratteristiche" not in info.note:
+        # ricerca "entrambi": le varianti di codice dello stesso modello (K65XR52 -> 65XR52BP) sono "simili",
+        # quindi si cerca prima il codice senza suffissi (o marca + nome se Amazon non ha un codice)
+        idq = query_ricerca(info, {**P, "ricerca": "identico"})
+        corti = [x for x in idq if " " not in x]
+        q.append(min(corti, key=len) if corti else idq[-1] if idq else "")
+        q = [x for x in q if x]
     if info.marca == "LG":
         if f.startswith("LG-OLED"):
             lettera = {"ENTRY": "B", "MID": "C", "PREMIUM": "G"}.get(f.split("-")[-1], "")
