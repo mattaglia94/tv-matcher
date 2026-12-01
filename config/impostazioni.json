@@ -334,7 +334,7 @@
    "paese": "IT",
    "nome": "Sony-IT",
    "url": "https://www.sony.it/search?query={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "IT",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-01T10:08:52.806Z"
+ "aggiornato": "2026-12-01T10:08:55.237Z"
 }
