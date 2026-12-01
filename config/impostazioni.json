@@ -298,7 +298,7 @@
    "paese": "DE",
    "nome": "Sony-DE",
    "url": "https://www.sony.de/search?query={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "DE",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-01T09:29:07.901Z"
+ "aggiornato": "2026-12-01T09:29:09.989Z"
 }
