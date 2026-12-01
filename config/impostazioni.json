@@ -316,7 +316,7 @@
    "paese": "FR",
    "nome": "Sony-FR",
    "url": "https://www.sony.fr/search?query={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "FR",
@@ -334,7 +334,7 @@
    "paese": "IT",
    "nome": "Sony-IT",
    "url": "https://www.sony.it/search?query={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "IT",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-01T10:02:02.378Z"
+ "aggiornato": "2026-12-01T10:08:43.644Z"
 }
