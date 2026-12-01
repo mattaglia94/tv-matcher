@@ -346,7 +346,7 @@ def confronta_retailer(br, info, r, P, paese, log=print, stop=lambda: False):
             out["esito_tipo"][nome]["identico"] = "saltato"  # codice Amazon mancante: solo il simile
             continue
         log(f"   {nome}: ricerca {'stesso modello' if tipo == 'identico' else 'modello simile'}")
-        p = _confronta_retailer(br, info, r, {**P, "ricerca": tipo}, paese, log, stop)
+        p = _confronta_retailer(br, info, r, {**P, "ricerca": tipo, "escludi_solo_identico": True}, paese, log, stop)
         e = p["esito"].get(nome, "")
         out["esito_tipo"][nome][tipo] = e
         out["match"][nome] += [{**m, "tipo": tipo} for m in p["match"].get(nome, [])]

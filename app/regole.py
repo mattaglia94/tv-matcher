@@ -912,7 +912,9 @@ def confronta_param(amz: InfoTV, cand: InfoTV, P: dict):
     if not concorrente:
         if cand.marca != amz.marca:
             return False, "marca diversa", 0
-        if stesso_modello(amz, cand):
+        # ricerca "entrambi": lo stesso modello è cercato a parte, quindi qui si esclude solo il codice identico;
+        # le varianti di codice (K65XR52 / 65XR52BP) sono modelli simili
+        if (stesso_modello_esatto(amz, cand) if P.get("escludi_solo_identico") else stesso_modello(amz, cand)):
             return False, "stesso modello (escluso)", 0
     note, score = [], 0
     if P["pollici"]["attivo"]:
@@ -998,17 +1000,6 @@ def _cod_norm(c: str) -> str:
     return re.sub(r"[^A-Z0-9]", "", (c or "").upper())
 
 
-_SONY_NOMI = {"9": "XR90", "8II": "XR8M2", "8": "XR80", "7": "XR70", "5": "XR50", "3": "S30"}
-
-
-def _sony_cod(i: InfoTV, c: str) -> str:
-    """Codice Sony senza la K iniziale; un titolo con il solo nome ("BRAVIA 8 65") diventa il codice (65XR80)."""
-    m = re.search(r"BRAVIA\s*(\d)\s*(II)?\b", (i.codice or "").upper())
-    if m and i.pollici and not re.search(r"\d{2}[A-Z]{1,2}\d", c[1:] if c.startswith("K") else c):
-        return f"{i.pollici}{_SONY_NOMI.get(m.group(1) + (m.group(2) or ''), '?')}"
-    return re.sub(r"^K(?=\d)", "", c)
-
-
 def stesso_modello_esatto(a: InfoTV, b: InfoTV) -> bool:
     """Modalità "Stesso modello": codice modello IDENTICO a quello Amazon (maiuscole, spazi e trattini a parte):
     QE55Q7FAAUXZT ≠ QE55Q7FAATXZT, 50E7DS PRO ≠ 50E7DS. Diagonale uguale.
@@ -1030,9 +1021,6 @@ def stesso_modello_esatto(a: InfoTV, b: InfoTV) -> bool:
     # un codice è lo stesso con in più solo il suffisso di paese finale (Amazon UK "UE65U8020FK" = "UE65U8020FKXXU"):
     # varianti con suffissi diversi (QE55Q7FAAUXZT / QE55Q7FAATXZT) restano diverse
     corto, lungo = sorted((ca, cb), key=len)
-    if a.marca == "SONY":  # K-65XR80 (Amazon) = K65XR80PAEP / K65XR80PU (negozi): conta solo il suffisso di paese, solo lettere
-        corto, lungo = sorted((_sony_cod(a, ca), _sony_cod(b, cb)), key=len)
-        return lungo.startswith(corto) and bool(re.fullmatch(r"[A-Z]{0,4}", lungo[len(corto):]))
     return len(corto) >= 10 and lungo.startswith(corto) and len(lungo) - len(corto) <= 4
 
 

@@ -300,13 +300,15 @@ IDENTICO = [  # modalità "Stesso modello": (titolo Amazon, risultati del negozi
     ("Xiaomi TV F Pro 43 2025,43 pollici (101 cm), 4K UHD QLED", [("Xiaomi 43 F PRO 2026 Smart TV 43 QLED", "https://n.it/c"),
      ("Xiaomi 32 F PRO 2026 Smart TV 32 QLED HD", "https://n.it/d")], "Xiaomi 43 F PRO 2026", True),
     ("Metz 40 Pouces Smart TV FHD QLED 40MQH7000Y", [("Metz 40MQH7030Z QLED 40", "https://n.it/z")], "Metz 40MQH7030Z", False),
-    # Sony: suffisso di paese solo lettere (PAEP, PU) = stesso modello; codice nel parametro sku del negozio Sony
-    ("Sony BRAVIA 8 K-65XR80 OLED 65 pollici 2024", [("Sony K-65XR80PU BRAVIA 8 OLED", "https://n.uk/s1")], "Sony K-65XR80PU", True),
+    # Sony: codice con suffisso diverso (K-65XR80 / K65XR80PU, K65XR52 / 65XR52BP) = modello SIMILE, non identico
+    ("Sony BRAVIA 8 K-65XR80 OLED 65 pollici 2024", [("Sony K-65XR80PU BRAVIA 8 OLED", "https://n.uk/s1")], "Sony K-65XR80PU", False),
     ("Sony BRAVIA 8 K-65XR80 OLED 65 pollici 2024", [("Sony BRAVIA 8 II K-65XR8M25BP OLED", "https://n.uk/s2")], "Sony K-65XR8M25BP", False),
     ("Sony BRAVIA 8 K-65XR80 OLED 65 pollici 2024", [("Sony 4.6 (171) 4.6 out of 5 stars. 171 reviews for BRAVIA 8 | XR Processor | OLED",
-     "https://n.it/bravia/products/bravia-8?sku=k65xr80paep")], "Sony BRAVIA 8 K-65XR80PAEP", True),
-    # caso reale B0D3HX915G: Amazon scrive solo il nome "BRAVIA 8" (= K-65XR80); BRAVIA 8 II è un altro modello
-    ("Sony BRAVIA 8 OLED 65 Pollici 4K HDR Google Smart TV (2024)", [("Sony BRAVIA 8 | OLED", "https://n.it/b8?sku=k65xr80paep")], "Sony K-65XR80PAEP", True),
+     "https://n.it/bravia/products/bravia-8?sku=k65xr80paep")], "Sony BRAVIA 8 K-65XR80PAEP", False),
+    # Amazon scrive solo il nome "BRAVIA 8": senza codice identico non è lo stesso modello
+    ("Sony BRAVIA 8 OLED 65 Pollici 4K HDR Google Smart TV (2024)", [("Sony BRAVIA 8 | OLED", "https://n.it/b8?sku=k65xr80paep")], "Sony K-65XR80PAEP", False),
+    ("Sony K-55XR32M2 BRAVIA 2 II 55 pollici", [("Sony K-55XR32M2 BRAVIA", "https://n.it/s9")], "Sony K-55XR32M2", True),
+    ("Sony K-65XR52 BRAVIA 5 65 pollici", [("Sony K-65XR52BP BRAVIA 5", "https://n.uk/s8")], "Sony K-65XR52BP", False),
     ("Sony BRAVIA 8 OLED 65 Pollici 4K HDR Google Smart TV (2024)", [("Sony BRAVIA 8 II | OLED", "https://n.it/b8ii?sku=k65xr8m25bp.cei")], "Sony K-65XR8M25BP", False),
 ]
 
