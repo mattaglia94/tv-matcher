@@ -262,7 +262,7 @@
    "paese": "ES",
    "nome": "Samsung-ES",
    "url": "https://www.samsung.com/es/search/?searchvalue={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "ES",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-02T14:27:30.320Z"
+ "aggiornato": "2026-12-02T14:27:32.167Z"
 }
