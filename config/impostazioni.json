@@ -322,7 +322,7 @@
    "paese": "FR",
    "nome": "Philips-FR",
    "url": "https://www.philips.fr/c-w/search?q={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "FR",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-02T12:57:20.163Z"
+ "aggiornato": "2026-12-02T12:57:23.212Z"
 }
