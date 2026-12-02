@@ -28,31 +28,31 @@
    "paese": "ES",
    "nome": "MediaMarkt-ES",
    "url": "https://www.mediamarkt.es/es/search.html?query={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "ES",
    "nome": "El Corte Inglés",
    "url": "https://www.elcorteingles.es/search-nwx/1/?s={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "ES",
    "nome": "Carrefour",
    "url": "https://www.carrefour.es/?q={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "ES",
    "nome": "PcComponentes",
    "url": "https://www.pccomponentes.com/search/?query={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "ES",
    "nome": "Alcampo",
    "url": "https://www.compraonline.alcampo.es/search?q={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "DE",
@@ -262,19 +262,19 @@
    "paese": "ES",
    "nome": "Samsung-ES",
    "url": "https://www.samsung.com/es/search/?searchvalue={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "ES",
    "nome": "LG-ES",
    "url": "https://www.lg.com/es/search/?search={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "ES",
    "nome": "Xiaomi-ES",
    "url": "https://www.mi.com/es/search/{q20}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "UK",
@@ -352,13 +352,13 @@
    "paese": "ES",
    "nome": "Sony-ES",
    "url": "https://www.sony.es/search?query={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "ES",
    "nome": "Philips-ES",
    "url": "https://www.philips.es/c-w/search?q={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "ES",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-02T13:51:30.693Z"
+ "aggiornato": "2026-12-02T14:27:20.761Z"
 }
