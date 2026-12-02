@@ -286,7 +286,7 @@
    "paese": "UK",
    "nome": "Philips-UK",
    "url": "https://www.philips.co.uk/c-w/search?q={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "UK",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-02T12:44:12.258Z"
+ "aggiornato": "2026-12-02T12:44:13.986Z"
 }
