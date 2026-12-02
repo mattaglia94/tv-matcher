@@ -304,13 +304,13 @@
    "paese": "DE",
    "nome": "Philips-DE",
    "url": "https://www.philips.de/c-w/search?q={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "DE",
    "nome": "Panasonic-DE",
    "url": "https://store.eu.panasonic.com/de-de/catalogsearch/result/?q={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "FR",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-02T15:23:53.321Z"
+ "aggiornato": "2026-12-02T15:24:18.286Z"
 }
