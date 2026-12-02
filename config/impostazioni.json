@@ -268,13 +268,13 @@
    "paese": "ES",
    "nome": "LG-ES",
    "url": "https://www.lg.com/es/search/?search={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "ES",
    "nome": "Xiaomi-ES",
    "url": "https://www.mi.com/es/search/{q20}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "UK",
@@ -352,13 +352,13 @@
    "paese": "ES",
    "nome": "Sony-ES",
    "url": "https://www.sony.es/search?query={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "ES",
    "nome": "Philips-ES",
    "url": "https://www.philips.es/c-w/search?q={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "ES",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-02T14:27:20.761Z"
+ "aggiornato": "2026-12-02T14:27:30.320Z"
 }
