@@ -292,7 +292,7 @@
    "paese": "UK",
    "nome": "Panasonic-UK",
    "url": "https://store.eu.panasonic.com/uk/catalogsearch/result/?q={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "DE",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-02T13:32:43.795Z"
+ "aggiornato": "2026-12-02T13:32:45.400Z"
 }
