@@ -310,7 +310,7 @@
    "paese": "DE",
    "nome": "Panasonic-DE",
    "url": "https://store.eu.panasonic.com/de-de/catalogsearch/result/?q={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "FR",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-03T15:10:40.578Z"
+ "aggiornato": "2026-12-03T15:10:43.237Z"
 }
