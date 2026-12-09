@@ -365,8 +365,14 @@
    "nome": "Panasonic-ES",
    "url": "https://store.eu.panasonic.com/es-es/catalogsearch/result/?q={q}",
    "attivo": false
+  },
+  {
+   "paese": "DE",
+   "nome": "Kaufland",
+   "url": "https://www.kaufland.de/s/?search_value={q}",
+   "attivo": true
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-09T15:36:58.803Z"
+ "aggiornato": "2026-12-09T15:39:47.402Z"
 }
