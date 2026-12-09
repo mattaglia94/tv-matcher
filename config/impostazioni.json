@@ -88,7 +88,7 @@
    "paese": "UK",
    "nome": "AO.com",
    "url": "https://ao.com/search?search={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "UK",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-03T15:10:43.237Z"
+ "aggiornato": "2026-12-09T15:23:28.579Z"
 }
