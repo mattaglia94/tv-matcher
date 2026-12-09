@@ -106,7 +106,7 @@
    "paese": "UK",
    "nome": "Argos",
    "url": "https://www.argos.co.uk/search/{q}/",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "UK",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-09T15:23:30.550Z"
+ "aggiornato": "2026-12-09T15:23:32.719Z"
 }
