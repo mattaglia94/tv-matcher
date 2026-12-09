@@ -94,7 +94,7 @@
    "paese": "UK",
    "nome": "Currys",
    "url": "https://www.currys.co.uk/search?q={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "UK",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-09T15:23:28.579Z"
+ "aggiornato": "2026-12-09T15:23:30.550Z"
 }
