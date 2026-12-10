@@ -274,7 +274,7 @@
    "paese": "ES",
    "nome": "Xiaomi-ES",
    "url": "https://www.mi.com/es/search/{q20}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "UK",
@@ -352,21 +352,21 @@
    "paese": "ES",
    "nome": "Sony-ES",
    "url": "https://www.sony.es/search?query={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "ES",
    "nome": "Philips-ES",
    "url": "https://www.philips.es/c-w/search?q={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "ES",
    "nome": "Panasonic-ES",
    "url": "https://store.eu.panasonic.com/es-es/catalogsearch/result/?q={q}",
-   "attivo": true
+   "attivo": false
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-10T11:02:23.298Z"
+ "aggiornato": "2026-12-10T11:02:27.266Z"
 }
