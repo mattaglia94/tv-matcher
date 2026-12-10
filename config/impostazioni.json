@@ -172,7 +172,7 @@
    "paese": "FR",
    "nome": "Joybuy-FR",
    "url": "https://www.joybuy.fr/search?keyword={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "UK",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-10T11:02:39.418Z"
+ "aggiornato": "2026-12-10T11:02:40.695Z"
 }
