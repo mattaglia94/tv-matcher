@@ -370,15 +370,15 @@
    "paese": "DE",
    "nome": "Kaufland",
    "url": "https://www.kaufland.de/s/?search_value={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "DE",
    "nome": "Galaxus",
    "url": "https://www.galaxus.de/en/s1/producttype/tv-4?q={q}",
-   "attivo": true
+   "attivo": false
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-10T11:04:21.937Z"
+ "aggiornato": "2026-12-10T11:04:25.723Z"
 }
