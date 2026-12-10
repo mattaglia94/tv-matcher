@@ -244,19 +244,19 @@
    "paese": "IT",
    "nome": "Samsung-IT",
    "url": "https://www.samsung.com/it/search/?searchvalue={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "IT",
    "nome": "LG-IT",
    "url": "https://www.lg.com/it/search/?search={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "IT",
    "nome": "Xiaomi-IT",
    "url": "https://www.mi.com/it/search/{q20}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "ES",
@@ -334,19 +334,19 @@
    "paese": "IT",
    "nome": "Sony-IT",
    "url": "https://www.sony.it/search?query={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "IT",
    "nome": "Philips-IT",
    "url": "https://www.philips.it/c-w/search?q={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "IT",
    "nome": "Panasonic-IT",
    "url": "https://store.eu.panasonic.com/it-it/catalogsearch/result/?q={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "ES",
@@ -380,5 +380,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-10T11:04:09.758Z"
+ "aggiornato": "2026-12-10T11:04:16.343Z"
 }
