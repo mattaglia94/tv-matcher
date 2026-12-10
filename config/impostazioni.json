@@ -262,13 +262,13 @@
    "paese": "ES",
    "nome": "Samsung-ES",
    "url": "https://www.samsung.com/es/search/?searchvalue={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "ES",
    "nome": "LG-ES",
    "url": "https://www.lg.com/es/search/?search={q}",
-   "attivo": true
+   "attivo": false
   },
   {
    "paese": "ES",
@@ -368,5 +368,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-10T11:02:19.263Z"
+ "aggiornato": "2026-12-10T11:02:23.298Z"
 }
