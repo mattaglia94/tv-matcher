@@ -208,7 +208,7 @@
    "paese": "DE",
    "nome": "Hisense-DE",
    "url": "https://de.hisense.com/search?q={q}",
-   "attivo": false
+   "attivo": true
   },
   {
    "paese": "DE",
@@ -380,5 +380,5 @@
   }
  ],
  "preset": [],
- "aggiornato": "2026-12-10T11:04:34.203Z"
+ "aggiornato": "2026-12-14T17:07:29.839Z"
 }
